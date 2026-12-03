@@ -1,0 +1,28 @@
+<nav>
+  <input type="checkbox" id="check" #checkmenu />
+  <label for="check" class="checkbtn">
+    <i class="ph ph-list"></i>
+  </label>
+  <label for="logo" class="logo">
+    <a href="./#inicio"><img src="./assets/img/riz-logo.svg" alt="" /></a>
+  </label>
+  <ul>
+    <li><a href="./#inicio" [ngClass]="active === 1 ? 'active' : ''" (click)="setActive(1)">Inicio</a></li>
+    <li><a href="./#empresa" [ngClass]="active === 2 ? 'active' : ''" (click)="setActive(2)">Empresa</a></li>
+    <li><a href="./#galeria" [ngClass]="active === 3 ? 'active' : ''" (click)="setActive(3)">Galería</a></li>
+    <li><a href="./#contacto" [ngClass]="active === 4 ? 'active' : ''" (click)="setActive(4)">Contacto</a></li>
+    <li class="right-menu mr-150">
+      <a href="tel:+52 33 3142 7885"><i class="ph ph-device-mobile"></i> +52 33 3142 7885</a>
+    </li>
+    <li class="right-menu">
+      <a href="https://maps.app.goo.gl/KXDpiLZAY8pgZZsr7" target="_blank"><i class="ph ph-map-pin"></i> Ubicación</a>
+    </li>
+  </ul>
+</nav>
+
+<app-main id="inicio"></app-main>
+<app-information id="empresa"></app-information>
+<app-services></app-services>
+<app-data></app-data>
+<app-gallery id="galeria"></app-gallery>
+<app-footer id="contacto"></app-footer>

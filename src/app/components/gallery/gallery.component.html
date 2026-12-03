@@ -1,0 +1,58 @@
+<section>
+  <h1>Galería</h1>
+  <div class="row container-menu">
+    <ul class="menu-gallery">
+      <li>PRODUCTOS</li>
+      <li>LUBRICANTES</li>
+      <li>HIDRÁULICA</li>
+    </ul>
+  </div>
+  <div class="row">
+    <!-- Escritorio: cuadrícula de imágenes; al hacer clic se abre en pantalla completa -->
+    <div *ngIf="images" class="grid gallery-full">
+      <div class="row gallery">
+        <div *ngFor="let image of images; let index = index" class="col-12 col-md-4" key="index">
+          <div class="row">
+            <div class="col-12 img-content">
+              <img [src]="image.thumbnailImageSrc" [alt]="image.alt" style="cursor: pointer" (click)="imageClick(index)" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p-galleria
+      [value]="images"
+      [(visible)]="displayCustom"
+      [(activeIndex)]="activeIndex"
+      [responsiveOptions]="responsiveOptions"
+      [containerStyle]="{ 'max-width': '850px' }"
+      [numVisible]="7"
+      [circular]="true"
+      [fullScreen]="true"
+      [showItemNavigators]="true"
+      [showThumbnails]="false"
+    >
+      <ng-template pTemplate="item" let-item>
+        <img [src]="item.itemImageSrc" style="width: 100%; display: block" />
+      </ng-template>
+    </p-galleria>
+
+    <!-- Móvil: carrusel -->
+    <div class="card mobile-galery">
+      <p-galleria
+        [value]="images"
+        [numVisible]="5"
+        [circular]="true"
+        [showItemNavigators]="true"
+        [showThumbnails]="false"
+        [responsiveOptions]="responsiveOptions"
+        [containerStyle]="{ 'max-width': '640px' }"
+      >
+        <ng-template pTemplate="item" let-item>
+          <img [src]="item.itemImageSrc" style="width: 100%; display: block" (click)="imageClick(0)" />
+        </ng-template>
+      </p-galleria>
+    </div>
+  </div>
+</section>
