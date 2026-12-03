@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
+
+type Category = 'transmision' | 'fluidos' | 'rodamientos' | 'servicio';
 
 export interface GalleryImage {
-  itemImageSrc: string;
-  thumbnailImageSrc: string;
+  src: string;
   alt: string;
-  title: string;
+  category: Category;
 }
 
 @Component({
@@ -13,35 +14,64 @@ export interface GalleryImage {
   styleUrls: ['./gallery.component.css'],
 })
 export class GalleryComponent {
-  imgRoute = './assets/img/gallery/';
+  private readonly route = 'assets/img/gallery/';
 
-  images: GalleryImage[] = [
-    '1.jpg',
-    '2.jpg',
-    '5.jpg',
-    '7.jpg',
-    'aplicacionesneumaticas.jpg',
-    'bandadetransmision.jpg',
-  ].map((file) => ({
-    itemImageSrc: `${this.imgRoute}${file}`,
-    thumbnailImageSrc: `${this.imgRoute}${file}`,
-    alt: 'Description for Image 1',
-    title: 'Title 1',
-  }));
-
-  displayCustom = false;
-  activeIndex = 0;
-  displayBasic = true;
-
-  responsiveOptions = [
-    { breakpoint: '1500px', numVisible: 3 },
-    { breakpoint: '1024px', numVisible: 3 },
-    { breakpoint: '820px', numVisible: 2 },
-    { breakpoint: '560px', numVisible: 1 },
+  readonly filters: { id: Category | 'todos'; label: string }[] = [
+    { id: 'todos', label: 'Todos' },
+    { id: 'transmision', label: 'Transmisión' },
+    { id: 'rodamientos', label: 'Rodamientos' },
+    { id: 'fluidos', label: 'Hidráulica y neumática' },
+    { id: 'servicio', label: 'Servicio' },
   ];
 
-  imageClick(index: number): void {
-    this.activeIndex = index;
-    this.displayCustom = true;
+  /** Para agregar fotos: ponlas en src/assets/img/gallery/ y añádelas aquí. */
+  readonly images: GalleryImage[] = [
+    { src: '1.webp', alt: 'Instalación hidráulica industrial con válvulas y tuberías', category: 'fluidos' },
+    { src: '2.webp', alt: 'Engranes y rodamientos de rodillos cónicos', category: 'transmision' },
+    { src: '5.webp', alt: 'Componentes de transmisión en línea de producción', category: 'transmision' },
+    { src: 'baleros.webp', alt: 'Rodamientos y baleros industriales', category: 'rodamientos' },
+    { src: '7.webp', alt: 'Técnico realizando mantenimiento a maquinaria', category: 'servicio' },
+    { src: 'aplicacionesneumaticas.webp', alt: 'Aplicaciones neumáticas en maquinaria automatizada', category: 'fluidos' },
+    { src: 'bandadetransmision.webp', alt: 'Banda de transmisión dentada', category: 'transmision' },
+  ].map((img) => ({ ...img, src: this.route + img.src }) as GalleryImage);
+
+  filter: Category | 'todos' = 'todos';
+  /** Índice dentro de `visible` de la foto abierta en el visor, o null si está cerrado. */
+  openIndex: number | null = null;
+
+  get visible(): GalleryImage[] {
+    return this.filter === 'todos' ? this.images : this.images.filter((i) => i.category === this.filter);
+  }
+
+  setFilter(id: Category | 'todos'): void {
+    this.filter = id;
+  }
+
+  open(index: number): void {
+    this.openIndex = index;
+    document.body.style.overflow = 'hidden';
+  }
+
+  close(): void {
+    this.openIndex = null;
+    document.body.style.overflow = '';
+  }
+
+  next(step: number): void {
+    if (this.openIndex === null) return;
+    const total = this.visible.length;
+    this.openIndex = (this.openIndex + step + total) % total;
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKey(event: KeyboardEvent): void {
+    if (this.openIndex === null) return;
+    if (event.key === 'Escape') this.close();
+    if (event.key === 'ArrowRight') this.next(1);
+    if (event.key === 'ArrowLeft') this.next(-1);
+  }
+
+  trackBySrc(_: number, img: GalleryImage): string {
+    return img.src;
   }
 }

@@ -1,1 +1,246 @@
-section{padding:50px 100px}section h1{width:100%;text-align:center;font-size:42px}section .img-container{padding:15px}section .img-container .img{background:#979797;min-height:232px;margin:20px 0}section .img-container span{font-size:16px;font-weight:400}section .gallery .img-content{padding:20px}section .gallery .img-content img{width:100%;height:340px}section .mobile-galery{display:none}section .gallery-full{display:block}.container-menu{text-align:center;display:grid;justify-content:center;margin-top:15px;height:42px}.container-menu .menu-gallery{list-style:none;margin:10px;overflow:hidden}.container-menu .menu-gallery li{float:left;margin:0 20px;cursor:pointer;font-size:12px}.container-menu .menu-gallery li.active{border-bottom:3px solid #fab702}.container-menu .menu-gallery li:after{content:"";display:block;width:0;height:5px;background:#fab702;transition:width .3s}.container-menu .menu-gallery li:hover:after{width:100%}@media (max-width: 430px){section{padding:10px}section .mobile-galery{display:block}section .gallery-full{display:none}}
+.intro {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- Filtros ---------- */
+.filters {
+  margin: 2rem auto 2.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.filters button {
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+
+.filters button:hover {
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+
+.filters button.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+/* ---------- Cuadrícula ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 260px;
+  gap: 1rem;
+}
+
+/* La primera foto ocupa más espacio (estilo "bento") y la última se estira
+   si hace falta, para que nunca quede un hueco vacío */
+.grid:not(.few) .item:first-child {
+  grid-row: span 2;
+}
+
+.grid.fill3:not(.few) .item:last-child {
+  grid-column: span 2;
+}
+
+.item {
+  animation: pop 0.5s var(--ease) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-soft);
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease), filter 0.4s;
+}
+
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.45), transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.zoom {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  background: var(--yellow);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.35s, transform 0.35s var(--ease);
+}
+
+.thumb:hover img,
+.thumb:focus-visible img {
+  transform: scale(1.07);
+}
+
+.thumb:hover::after,
+.thumb:focus-visible::after {
+  opacity: 1;
+}
+
+.thumb:hover .zoom,
+.thumb:focus-visible .zoom {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Visor ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4rem 1rem;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(6px);
+  animation: fade 0.3s ease both;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+figure {
+  max-width: min(1100px, 100%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: pop 0.4s var(--ease) both;
+}
+
+figure img {
+  max-height: calc(100vh - 10rem);
+  width: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+}
+
+figcaption {
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.lb-btn {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.1);
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.lb-btn:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.lb-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 200px;
+  }
+
+  .grid:not(.few) .item:first-child {
+    grid-row: span 1;
+  }
+
+  .grid.fill3:not(.few) .item:last-child {
+    grid-column: auto;
+  }
+
+  .grid.fill2 .item:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 240px;
+  }
+
+  .grid.fill2 .item:last-child {
+    grid-column: auto;
+  }
+
+  .lightbox {
+    padding: 4rem 0.5rem 6rem;
+  }
+
+  .lb-prev,
+  .lb-next {
+    position: absolute;
+    bottom: 1.25rem;
+  }
+
+  .lb-prev {
+    left: calc(50% - 64px);
+  }
+
+  .lb-next {
+    right: calc(50% - 64px);
+  }
+}

@@ -1,28 +1,19 @@
-<section class="row">
-  <div class="data">
-    <img src="./assets/img/icon.png" alt="" />
-    <span>Empresa</span>
-    <p>
-      Refacciones Industriales de Zapopan es una empresa especializada en la comercialización y asesoría para el
-      suministro de partes y refacciones para la industria. Contamos con las mejores marcas de nivel nacional e
-      internacional. Tenemos una amplia variedad de productos.
-    </p>
-  </div>
-  <div class="data center">
-    <img src="./assets/img/icon.png" alt="" />
-    <span>Nuestra Visión</span>
-    <p>
-      Nuestra misión es ofrecer soluciones integrales en refacciones industriales. Con la mejor asesoría técnica y
-      productos de la más alta calidad, con amplio surtido de refacciones, dando como resultado el mejor valor para su
-      empresa.
-    </p>
-  </div>
-  <div class="data">
-    <img src="./assets/img/icon.png" alt="" />
-    <span>Nuestra Misión</span>
-    <p>
-      Brindar siempre un excelente servicio a nuestros socios comerciales, ofreciendo soluciones innovadoras, siendo
-      siempre relevantes en sus proyectos diarios, que nos permitan generar relaciones de largo plazo.
-    </p>
+<section class="section">
+  <div class="container">
+    <header class="intro" appReveal>
+      <span class="eyebrow">Quiénes somos</span>
+      <h2 class="section-title">Tu socio en refacciones industriales</h2>
+      <p class="section-lead">
+        Asesoría técnica, surtido amplio y atención cercana para que tu operación no se detenga.
+      </p>
+    </header>
+
+    <div class="cards">
+      <article class="card" *ngFor="let card of cards; let i = index" appReveal [revealDelay]="i * 120">
+        <div class="card-icon"><i class="ph" [ngClass]="card.icon" aria-hidden="true"></i></div>
+        <h3>{{ card.title }}</h3>
+        <p>{{ card.text }}</p>
+      </article>
+    </div>
   </div>
 </section>

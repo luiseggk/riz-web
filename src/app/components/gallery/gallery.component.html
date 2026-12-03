@@ -1,58 +1,55 @@
-<section>
-  <h1>Galería</h1>
-  <div class="row container-menu">
-    <ul class="menu-gallery">
-      <li>PRODUCTOS</li>
-      <li>LUBRICANTES</li>
-      <li>HIDRÁULICA</li>
+<section class="section">
+  <div class="container">
+    <header class="intro" appReveal>
+      <span class="eyebrow">Galería</span>
+      <h2 class="section-title">Productos y aplicaciones</h2>
+    </header>
+
+    <div class="filters" role="group" aria-label="Filtrar galería" appReveal [revealDelay]="100">
+      <button
+        *ngFor="let f of filters"
+        type="button"
+        [class.active]="filter === f.id"
+        [attr.aria-pressed]="filter === f.id"
+        (click)="setFilter(f.id)"
+      >
+        {{ f.label }}
+      </button>
+    </div>
+
+    <ul class="grid" [class.few]="visible.length < 3" [class.fill3]="(visible.length + 1) % 3 === 2" [class.fill2]="visible.length % 2 === 1">
+      <li *ngFor="let img of visible; let i = index; trackBy: trackBySrc" class="item">
+        <button type="button" class="thumb" (click)="open(i)" [attr.aria-label]="'Ampliar: ' + img.alt">
+          <img [src]="img.src" [alt]="img.alt" loading="lazy" decoding="async" />
+          <span class="zoom" aria-hidden="true"><i class="ph ph-magnifying-glass-plus"></i></span>
+        </button>
+      </li>
     </ul>
   </div>
-  <div class="row">
-    <!-- Escritorio: cuadrícula de imágenes; al hacer clic se abre en pantalla completa -->
-    <div *ngIf="images" class="grid gallery-full">
-      <div class="row gallery">
-        <div *ngFor="let image of images; let index = index" class="col-12 col-md-4" key="index">
-          <div class="row">
-            <div class="col-12 img-content">
-              <img [src]="image.thumbnailImageSrc" [alt]="image.alt" style="cursor: pointer" (click)="imageClick(index)" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <p-galleria
-      [value]="images"
-      [(visible)]="displayCustom"
-      [(activeIndex)]="activeIndex"
-      [responsiveOptions]="responsiveOptions"
-      [containerStyle]="{ 'max-width': '850px' }"
-      [numVisible]="7"
-      [circular]="true"
-      [fullScreen]="true"
-      [showItemNavigators]="true"
-      [showThumbnails]="false"
-    >
-      <ng-template pTemplate="item" let-item>
-        <img [src]="item.itemImageSrc" style="width: 100%; display: block" />
-      </ng-template>
-    </p-galleria>
-
-    <!-- Móvil: carrusel -->
-    <div class="card mobile-galery">
-      <p-galleria
-        [value]="images"
-        [numVisible]="5"
-        [circular]="true"
-        [showItemNavigators]="true"
-        [showThumbnails]="false"
-        [responsiveOptions]="responsiveOptions"
-        [containerStyle]="{ 'max-width': '640px' }"
-      >
-        <ng-template pTemplate="item" let-item>
-          <img [src]="item.itemImageSrc" style="width: 100%; display: block" (click)="imageClick(0)" />
-        </ng-template>
-      </p-galleria>
-    </div>
-  </div>
 </section>
+
+<!-- Visor de fotos -->
+<div
+  class="lightbox"
+  *ngIf="openIndex !== null"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Visor de imágenes"
+  (click)="close()"
+>
+  <button type="button" class="lb-btn lb-close" (click)="close()" aria-label="Cerrar">
+    <i class="ph ph-x" aria-hidden="true"></i>
+  </button>
+  <button type="button" class="lb-btn lb-prev" (click)="$event.stopPropagation(); next(-1)" aria-label="Anterior">
+    <i class="ph ph-caret-left" aria-hidden="true"></i>
+  </button>
+
+  <figure (click)="$event.stopPropagation()">
+    <img [src]="visible[openIndex].src" [alt]="visible[openIndex].alt" />
+    <figcaption>{{ visible[openIndex].alt }} · {{ openIndex + 1 }} / {{ visible.length }}</figcaption>
+  </figure>
+
+  <button type="button" class="lb-btn lb-next" (click)="$event.stopPropagation(); next(1)" aria-label="Siguiente">
+    <i class="ph ph-caret-right" aria-hidden="true"></i>
+  </button>
+</div>

@@ -1,64 +1,84 @@
-<div class="row">
-  <div class="best-option">
-    <span class="txt-yellow">Somos la mejor opción</span>
-    <span class="f-30">
-      Estás listo para recibir la mejor ateción
-      <br />
-      y el mejor servicio.
-    </span>
-    <div>
-      <span class="contact-us"> Hagamos Contacto </span>
+<footer>
+  <!-- Llamada a la acción -->
+  <section class="cta">
+    <div class="container cta-inner" appReveal>
+      <span class="eyebrow">Somos la mejor opción</span>
+      <h2>¿Listo para recibir la mejor atención y el mejor servicio?</h2>
+      <p>Cuéntanos qué refacción necesitas y te asesoramos sin compromiso.</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" [href]="'mailto:' + site.email + '?subject=Cotización%20desde%20la%20web'">
+          <i class="ph ph-envelope-simple" aria-hidden="true"></i> Escríbenos
+        </a>
+        <a class="btn btn-ghost" [href]="site.phoneHref">
+          <i class="ph ph-phone" aria-hidden="true"></i> {{ site.phone }}
+        </a>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="cutormers">
-    <div class="counters">
-      <div><span>+150</span><span>Clientes contentos</span></div>
-      <div><span>+57</span><span>Productos</span></div>
-      <div><span>2024</span><span>Trabajando desde</span></div>
-    </div>
-  </div>
-
-  <div class="footer-inf">
-    <div class="datas">
-      <div class="main-info">
-        <img src="./assets/img/riz-logo.svg" alt="" />
-        <p>
-          Soluciones innovadoras para clientes del sector industrial y manufacturero.
-          <br /><br />
-          <a href="./#inicio">Inicio</a>
-        </p>
+  <!-- Cifras -->
+  <div class="container">
+    <div class="stats" appReveal>
+      <div class="stat">
+        <strong [appCountUp]="150" prefix="+"></strong>
+        <span>Clientes contentos</span>
       </div>
-      <div class="main-info">
-        <span class="underline"> Dirección <i class="ph ph-map-pin"></i></span>
-        <p>
-          Av Escorial 2085-B, Lomas de Zapopan
-          <br />
-          CP 45130
-          <br />
-          Zapopan Jalisco.
-        </p>
+      <div class="stat">
+        <strong [appCountUp]="57" prefix="+"></strong>
+        <span>Productos</span>
       </div>
-      <div class="main-info">
-        <span class="underline"> Redes Sociales </span>
-        <div class="social-media">
-          <a href="https://www.facebook.com/?locale=es_LA" target="_blank"><i class="ph ph-facebook-logo"></i></a>
-          <a href="https://www.instagram.com/" target="_blank"><i class="ph ph-instagram-logo"></i></a>
-          <a href="https://mx.linkedin.com/" target="_blank"><i class="ph ph-linkedin-logo"></i></a>
-        </div>
-      </div>
-      <div class="main-info">
-        <span class="underline"> Contáctanos </span>
-        <p>
-          Email: <strong>ventas&#64;riz.com.mx</strong>
-          <br />
-          Télefono: <strong><a href="tel:+52 33 3142 7885">+52 33 3142 7885</a></strong>
-        </p>
+      <div class="stat">
+        <strong>{{ site.since }}</strong>
+        <span>Trabajando desde</span>
       </div>
     </div>
   </div>
 
-  <div class="copy-r">
-    <span class="txt-yellow"> &copy;2024 Todos los derechos reservados </span>
+  <!-- Información -->
+  <div class="info container">
+    <div class="col brand">
+      <img src="assets/img/riz-logo.svg" alt="RIZ" width="80" height="58" loading="lazy" />
+      <p>Soluciones innovadoras para clientes del sector industrial y manufacturero.</p>
+      <div class="social" *ngIf="socials.length">
+        <a *ngFor="let s of socials" [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.name">
+          <i class="ph" [ngClass]="s.icon" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="col">
+      <h3>Dirección</h3>
+      <a class="line" [href]="site.mapsUrl" target="_blank" rel="noopener">
+        <i class="ph ph-map-pin" aria-hidden="true"></i>
+        <span>
+          <ng-container *ngFor="let l of site.address; let last = last">{{ l }}<br *ngIf="!last" /></ng-container>
+        </span>
+      </a>
+    </div>
+
+    <div class="col">
+      <h3>Contáctanos</h3>
+      <a class="line" [href]="'mailto:' + site.email">
+        <i class="ph ph-envelope-simple" aria-hidden="true"></i><span>{{ site.email }}</span>
+      </a>
+      <a class="line" [href]="site.phoneHref">
+        <i class="ph ph-phone" aria-hidden="true"></i><span>{{ site.phone }}</span>
+      </a>
+    </div>
+
+    <div class="col">
+      <h3>Navegación</h3>
+      <a class="link" href="#inicio">Inicio</a>
+      <a class="link" href="#empresa">Empresa</a>
+      <a class="link" href="#productos">Productos</a>
+      <a class="link" href="#galeria">Galería</a>
+    </div>
   </div>
-</div>
+
+  <div class="copy">
+    <div class="container copy-inner">
+      <span>© {{ year }} Refacciones Industriales de Zapopan. Todos los derechos reservados.</span>
+      <a href="#inicio" class="to-top" aria-label="Volver arriba"><i class="ph ph-arrow-up" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</footer>

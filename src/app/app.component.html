@@ -1,28 +1,52 @@
-<nav>
-  <input type="checkbox" id="check" #checkmenu />
-  <label for="check" class="checkbtn">
-    <i class="ph ph-list"></i>
-  </label>
-  <label for="logo" class="logo">
-    <a href="./#inicio"><img src="./assets/img/riz-logo.svg" alt="" /></a>
-  </label>
-  <ul>
-    <li><a href="./#inicio" [ngClass]="active === 1 ? 'active' : ''" (click)="setActive(1)">Inicio</a></li>
-    <li><a href="./#empresa" [ngClass]="active === 2 ? 'active' : ''" (click)="setActive(2)">Empresa</a></li>
-    <li><a href="./#galeria" [ngClass]="active === 3 ? 'active' : ''" (click)="setActive(3)">Galería</a></li>
-    <li><a href="./#contacto" [ngClass]="active === 4 ? 'active' : ''" (click)="setActive(4)">Contacto</a></li>
-    <li class="right-menu mr-150">
-      <a href="tel:+52 33 3142 7885"><i class="ph ph-device-mobile"></i> +52 33 3142 7885</a>
-    </li>
-    <li class="right-menu">
-      <a href="https://maps.app.goo.gl/KXDpiLZAY8pgZZsr7" target="_blank"><i class="ph ph-map-pin"></i> Ubicación</a>
-    </li>
-  </ul>
-</nav>
+<header class="header" [class.is-solid]="scrolled || menuOpen" [class.menu-open]="menuOpen">
+  <div class="header-inner container">
+    <a class="logo" href="#inicio" (click)="select('inicio')" aria-label="RIZ, ir al inicio">
+      <img src="assets/img/riz-logo.svg" alt="RIZ Refacciones Industriales" width="66" height="48" />
+    </a>
 
-<app-main id="inicio"></app-main>
-<app-information id="empresa"></app-information>
-<app-services></app-services>
-<app-data></app-data>
-<app-gallery id="galeria"></app-gallery>
+    <nav class="nav" id="menu-principal" aria-label="Principal">
+      <ul class="nav-links">
+        <li *ngFor="let item of nav">
+          <a
+            [href]="'#' + item.id"
+            [class.active]="active === item.id"
+            [attr.aria-current]="active === item.id ? 'page' : null"
+            (click)="select(item.id)"
+            >{{ item.label }}</a
+          >
+        </li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="action" [href]="site.mapsUrl" target="_blank" rel="noopener">
+          <i class="ph ph-map-pin" aria-hidden="true"></i>
+          <span>Ubicación</span>
+        </a>
+        <a class="action action-primary" [href]="site.phoneHref">
+          <i class="ph ph-phone" aria-hidden="true"></i>
+          <span>{{ site.phone }}</span>
+        </a>
+      </div>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="menu-principal"
+      [attr.aria-label]="menuOpen ? 'Cerrar menú' : 'Abrir menú'"
+    >
+      <i class="ph" [class.ph-list]="!menuOpen" [class.ph-x]="menuOpen" aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<main>
+  <app-main id="inicio"></app-main>
+  <app-information id="empresa"></app-information>
+  <app-services id="productos"></app-services>
+  <app-data></app-data>
+  <app-gallery id="galeria"></app-gallery>
+</main>
 <app-footer id="contacto"></app-footer>

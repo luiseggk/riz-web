@@ -1,1 +1,225 @@
-.menu-spacer{flex:1 1 auto}nav{background:#252525;height:80px;width:100%;position:sticky;top:0;z-index:2}label.logo{line-height:70px;font-weight:700;margin:0 50px 0 90px;float:left;cursor:pointer}label.logo img{margin-top:20px}nav ul{margin-right:20px;display:inline}nav ul li{display:inline-block;line-height:80px;margin:0 5px}nav ul li a{color:#fff;font-size:17px;padding:7px 13px}a:hover{border-bottom:3px solid #fab702;border-bottom-left-radius:2px;border-bottom-right-radius:2px;transition:all .5s}nav ul li.right-menu{float:right;border-bottom:3px solid #fab702;margin:0}.checkbtn{font-size:30px;color:#fff;float:right;line-height:80px;margin-right:40px;cursor:pointer;display:none}#check{display:none}.mr-150{margin-right:90px!important}.mr-150 a{border-left:1px solid #5d5d5d;height:60px}@media (max-width: 925px){label.logo{margin-left:70px;font-size:30px;padding-left:50px}nav ul li a{font-size:16px}}@media (max-width: 858px){.checkbtn{display:block}ul{position:fixed;width:100%;height:100vh;background-color:#252525;top:80px;left:-100%;text-align:center;transition:all .5s}nav ul li{display:block;margin:20px 0;line-height:30px}nav ul li a{font-size:20px}a:hover, a.active{background-color:none;border-bottom:none}nav ul li:hover, nav ul li.active{background-color:none;border-bottom:3px solid #fab702}#check:checked ~ ul{left:0}nav ul li.right-menu{float:none;border:none;line-height:30px;margin:20px 0}.mr-150{margin-right:0!important}.mr-150 a{border:none}}@media (max-width: 430px){label.logo{margin-left:0}}
+:host {
+  display: block;
+}
+
+app-main,
+app-information,
+app-services,
+app-data,
+app-gallery,
+app-footer {
+  display: block;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-h);
+  color: var(--white);
+  transition: background-color 0.35s var(--ease), box-shadow 0.35s var(--ease), backdrop-filter 0.35s;
+}
+
+.header.is-solid {
+  background: rgba(18, 18, 18, 0.88);
+  backdrop-filter: saturate(160%) blur(12px);
+  -webkit-backdrop-filter: saturate(160%) blur(12px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.logo img {
+  height: 46px;
+  width: auto;
+  transition: transform 0.3s var(--ease);
+}
+
+.logo:hover img {
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.nav {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* Subrayado: invisible por defecto, solo se "pinta" en el enlace activo (o al pasar el ratón) */
+.nav-links a {
+  position: relative;
+  display: block;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  transition: color 0.25s;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.1rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav-links a:hover {
+  color: var(--white);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(0.4);
+}
+
+.nav-links a.active {
+  color: var(--white);
+}
+
+.nav-links a.active::after {
+  transform: scaleX(1);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+}
+
+.action i {
+  font-size: 1.1rem;
+}
+
+.action:hover {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.action-primary {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.action-primary:hover {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  color: var(--white);
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Tablet y móvil ---------- */
+@media (max-width: 1080px) {
+  .nav-actions .action:not(.action-primary) span {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  /* absolute (no fixed): el blur del header crearía un contenedor y recortaría el panel */
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100vh - var(--header-h));
+    height: calc(100dvh - var(--header-h));
+    overflow-y: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 2rem;
+    padding: 2rem 1.5rem;
+    background: var(--ink);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-12px);
+    transition: opacity 0.3s var(--ease), transform 0.3s var(--ease), visibility 0.3s;
+  }
+
+  .menu-open .nav {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .nav-links a {
+    font-size: 1.35rem;
+    padding: 0.75rem 0;
+  }
+
+  .nav-links a::after {
+    left: 0;
+    right: auto;
+    width: 48px;
+  }
+
+  .nav-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action {
+    justify-content: center;
+    padding: 0.85rem 1rem;
+    font-size: 1rem;
+  }
+
+  .nav-actions .action span {
+    display: inline !important;
+  }
+}

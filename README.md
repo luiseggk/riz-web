@@ -1,10 +1,11 @@
 # RIZ - Refacciones Industriales (sitio web)
 
-Código fuente reconstruido a partir del sitio compilado (Angular 16.2 + PrimeNG 16 + Bootstrap 5 grid).
+Sitio web de Refacciones Industriales de Zapopan. Angular 16, sin librerías de UI:
+iconos [Phosphor](https://phosphoricons.com) y fuente Inter instalados por npm (no dependen de CDNs).
 
 ## Requisitos
 
-- Node.js 18 o 20 (Angular 16 no es compatible con Node 22+ de forma oficial; si da problemas usa Node 20).
+- Node.js 18 o 20.
 
 ## Desarrollo
 
@@ -19,27 +20,35 @@ npm start          # http://localhost:4200
 npm run build      # genera dist/riz-web/
 ```
 
-## Estructura
+## Dónde cambiar cada cosa
 
-```
-src/
-  index.html                 Cabecera, metadatos, fuentes e iconos (Phosphor Icons por CDN)
-  styles.css                 Estilos globales
-  _redirects                 Regla SPA para Cloudflare Pages
-  assets/img/                Logo, iconos e imágenes (gallery/ = galería)
-  app/
-    app.component.*          Barra de navegación + secciones
-    components/
-      main/                  Banner principal (#inicio)
-      information/           Empresa, Visión, Misión (#empresa)
-      services/              Beneficios y productos
-      data/                  Tres bloques (reacción, productos, servicios)
-      gallery/               Galería con PrimeNG Galleria (#galeria)
-      footer/                Contacto, dirección y redes (#contacto)
-```
+| Qué | Archivo |
+| --- | --- |
+| Teléfono, correo, dirección, mapa, redes sociales | `src/app/site-config.ts` |
+| Colores, tipografía, botones | `src/styles.css` (variables `--yellow`, `--ink`, …) |
+| Menú y header | `src/app/app.component.*` |
+| Banner principal | `src/app/components/main/` |
+| Empresa, Visión, Misión | `src/app/components/information/` |
+| Lista de productos y beneficios | `src/app/components/services/` |
+| Bloques de ventajas | `src/app/components/data/` |
+| Fotos de la galería y sus categorías | `src/app/components/gallery/gallery.component.ts` |
+| Contacto, cifras y pie de página | `src/app/components/footer/` |
 
-Para cambiar las fotos de la galería, edita la lista en `src/app/components/gallery/gallery.component.ts`
-y pon los archivos en `src/assets/img/gallery/`.
+Las redes sociales solo aparecen si tienen URL en `site-config.ts`.
+
+### Animaciones
+
+- `appReveal` (`src/app/shared/reveal.directive.ts`): hace aparecer un elemento al entrar en pantalla.
+  Ejemplo: `<div appReveal [revealDelay]="150">`.
+- `appCountUp` (`src/app/shared/count-up.directive.ts`): anima un número, como en las cifras del pie.
+- Si el usuario tiene activado "reducir movimiento" en su sistema, las animaciones se desactivan.
+
+### Imágenes
+
+Las imágenes de la web están optimizadas en WebP dentro de `src/assets/img/`.
+Los originales en alta resolución se guardan en `design/originales/` (no se publican).
+Para añadir una foto a la galería, conviértela a `.webp` (máx. 1200 px de ancho), ponla en
+`src/assets/img/gallery/` y añádela a la lista `images` de `gallery.component.ts`.
 
 ## Publicar en Cloudflare Pages (gratis)
 
