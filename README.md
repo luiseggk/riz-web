@@ -50,17 +50,17 @@ Los originales en alta resolución se guardan en `design/originales/` (no se pub
 Para añadir una foto a la galería, conviértela a `.webp` (máx. 1200 px de ancho), ponla en
 `src/assets/img/gallery/` y añádela a la lista `images` de `gallery.component.ts`.
 
-## Publicar en Cloudflare Pages (gratis)
+## Publicar en Cloudflare (Workers, gratis)
 
-**Opción A: subir a mano**
-1. `npm run build`
-2. Cloudflare → Workers & Pages → Create → Pages → *Upload assets*.
-3. Arrastra el contenido de `dist/riz-web/`.
-4. En *Custom domains* añade `riz.com.mx` (y `www.riz.com.mx`).
+El proyecto está conectado a Cloudflare Workers desde GitHub: cada `git push` a `main`
+compila y publica la web automáticamente.
 
-**Opción B: automático desde GitHub**
-1. Sube este proyecto a un repositorio de GitHub.
-2. Cloudflare → Pages → *Connect to Git* → elige el repositorio.
-3. Build command: `npm run build` · Output directory: `dist/riz-web`
-4. Variable de entorno `NODE_VERSION` = `20`.
-Cada `git push` publicará la web automáticamente.
+- Configuración: `wrangler.jsonc` (sirve `dist/riz-web` y redirige rutas desconocidas a `index.html`).
+- En Cloudflare → Workers & Pages → riz-web → Settings → Build:
+  - Build command: `npm run build`
+  - Deploy command: `npx wrangler deploy`
+- Enlace de prueba: https://riz-web.luiseggk.workers.dev
+- Dominio propio: Settings → Domains & Routes → Add → Custom domain → `riz.com.mx`
+  (requiere que los DNS del dominio estén en Cloudflare).
+
+Para probar la publicación localmente sin subir nada: `npm run build && npx wrangler deploy --dry-run`.

@@ -1,0 +1,12 @@
+// Configuración para publicar la web en Cloudflare Workers (archivos estáticos).
+// Cloudflare ejecuta `npm run build` y después `npx wrangler deploy`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "riz-web",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist/riz-web",
+    // Cualquier ruta desconocida devuelve index.html (necesario para Angular)
+    "not_found_handling": "single-page-application"
+  }
+}
